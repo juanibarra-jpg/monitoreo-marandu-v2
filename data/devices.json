@@ -1,0 +1,5216 @@
+[
+  {
+    "id": "dev-1788978584121",
+    "name": "MFC-8950DW",
+    "hostname": "host-192-168-10-96",
+    "ipAddress": "192.168.10.96",
+    "macAddress": "00:1A:20:98:87:27",
+    "type": "printer",
+    "vendor": "Brother",
+    "model": "Hardware Físico / VM",
+    "location": "Planta Baja",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1788978707324",
+    "name": "HP LaserJet Pro MFP M428fdw",
+    "hostname": "host-192-168-10-210",
+    "ipAddress": "192.168.10.210",
+    "macAddress": "00:1A:66:49:61:77",
+    "type": "printer",
+    "vendor": "Hewlett - Packard",
+    "model": "Hardware Físico / VM",
+    "location": "Primer Piso",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1788980411178",
+    "name": "L3150 Series",
+    "hostname": "host-192-168-30-252",
+    "ipAddress": "192.168.30.252",
+    "macAddress": "00:1A:65:89:83:82",
+    "type": "printer",
+    "vendor": "EPSON",
+    "model": "Hardware Físico / VM",
+    "location": "Segundo Piso",
+    "rackPosition": "Rack 1 - U12",
+    "status": "modo_descanso",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "scheduled_sleep",
+    "sleepScheduleEnabled": true,
+    "sleepScheduleTag": "Perfil 1: Modo Descanso",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "Modo Descanso Programado (Apagado legítimo nocturno)",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1788980894646",
+    "name": "HP LaserJet MFP M426fdw",
+    "hostname": "host-192-168-30-253",
+    "ipAddress": "192.168.30.253",
+    "macAddress": "00:1A:95:29:31:32",
+    "type": "printer",
+    "vendor": "Hewlett Packard",
+    "model": "Hardware Físico / VM",
+    "location": "Segundo Piso",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 0,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1788981277986",
+    "name": "DW-610P",
+    "hostname": "host-10-1-1-118",
+    "ipAddress": "10.1.1.118",
+    "macAddress": "00:1A:50:23:93:97",
+    "type": "ip_phone",
+    "vendor": "DENWA",
+    "model": "Hardware Físico / VM",
+    "location": "Primer Piso - Noc",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1788982301985",
+    "name": "DW-610P",
+    "hostname": "host-10-100-30-85",
+    "ipAddress": "10.100.30.85",
+    "macAddress": "00:1A:41:40:56:37",
+    "type": "ip_phone",
+    "vendor": "Denwa",
+    "model": "Hardware Físico / VM",
+    "location": "Segundo Piso",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 0,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1789072921984",
+    "name": "HP Neverstop Laser MFP 1200w",
+    "hostname": "host-192-168-10-253",
+    "ipAddress": "192.168.10.253",
+    "macAddress": "00:1A:48:79:78:22",
+    "type": "printer",
+    "vendor": "Hewlett Packard",
+    "model": "Hardware Físico / VM",
+    "location": "Tercer Piso - Tesoreria",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 0,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1789393036959",
+    "name": "HP Ink Tank Wireless 410 series",
+    "hostname": "host-192-168-10-177",
+    "ipAddress": "192.168.10.177",
+    "macAddress": "00:1A:29:91:96:20",
+    "type": "printer",
+    "vendor": "Hewlett Packard",
+    "model": "Hardware Físico / VM",
+    "location": "Tercer Piso -  RRHH",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1789398600432",
+    "name": "L3250 Series",
+    "hostname": "host-192-168-10-111",
+    "ipAddress": "192.168.10.111",
+    "macAddress": "00:1A:34:67:25:56",
+    "type": "printer",
+    "vendor": "Epson",
+    "model": "Hardware Físico / VM",
+    "location": "Segundo Piso - Jurídico",
+    "rackPosition": "Rack 1 - U12",
+    "status": "modo_descanso",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "scheduled_sleep",
+    "sleepScheduleEnabled": true,
+    "sleepScheduleTag": "Perfil 1: Modo Descanso",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "Modo Descanso Programado (Apagado legítimo nocturno)",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1789398684585",
+    "name": "L395 Series",
+    "hostname": "host-192-168-10-4",
+    "ipAddress": "192.168.10.4",
+    "macAddress": "00:1A:97:41:18:69",
+    "type": "printer",
+    "vendor": "Epson",
+    "model": "Hardware Físico / VM",
+    "location": "Tercer Piso - Compras",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1789398957890",
+    "name": "DCP-L5650DN series",
+    "hostname": "host-192-168-10-234",
+    "ipAddress": "192.168.10.234",
+    "macAddress": "00:1A:13:81:55:75",
+    "type": "printer",
+    "vendor": "Brother",
+    "model": "Hardware Físico / VM",
+    "location": "Tercer Piso -  RRHH Administrativo",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1789399111098",
+    "name": "L3150 Series",
+    "hostname": "host-192-168-10-252",
+    "ipAddress": "192.168.10.252",
+    "macAddress": "00:1A:65:82:35:87",
+    "type": "printer",
+    "vendor": "Epson",
+    "model": "Hardware Físico / VM",
+    "location": "Tercer Piso - Contaduria",
+    "rackPosition": "Rack 1 - U12",
+    "status": "modo_descanso",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "scheduled_sleep",
+    "sleepScheduleEnabled": true,
+    "sleepScheduleTag": "Perfil 1: Modo Descanso",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "Modo Descanso Programado (Apagado legítimo nocturno)",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1789411387290",
+    "name": "DW-610P",
+    "hostname": "host-10-100-30-181",
+    "ipAddress": "10.100.30.181",
+    "macAddress": "00:1A:83:50:38:71",
+    "type": "ip_phone",
+    "vendor": "Denwa",
+    "model": "Hardware Físico / VM",
+    "location": "Planta Baja - Mesa de Entrada",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1791217206707",
+    "name": "Catalyst WS-C2960C-8PC-L",
+    "hostname": "host-10-100-30-15",
+    "ipAddress": "10.100.30.15",
+    "macAddress": "00:1A:52:26:85:40",
+    "type": "switch_router",
+    "vendor": "Cisco",
+    "model": "Hardware Físico / VM",
+    "location": "Planta Baja",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 0,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1791217596072",
+    "name": "EdgeSwitch 24",
+    "hostname": "host-10-100-30-10",
+    "ipAddress": "10.100.30.10",
+    "macAddress": "00:1A:34:10:76:52",
+    "type": "switch_router",
+    "vendor": "Ubiquiti",
+    "model": "Hardware Físico / VM",
+    "location": "Segundo Piso",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 0,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1791217674048",
+    "name": "EdgeSwitch 24",
+    "hostname": "host-10-100-30-3",
+    "ipAddress": "10.100.30.3",
+    "macAddress": "00:1A:31:52:83:44",
+    "type": "switch_router",
+    "vendor": "Ubiquti",
+    "model": "Hardware Físico / VM",
+    "location": "Tercer Piso",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1791217756627",
+    "name": "EdgeSwitch24",
+    "hostname": "host-10-100-30-13",
+    "ipAddress": "10.100.30.13",
+    "macAddress": "00:1A:38:24:35:22",
+    "type": "switch_router",
+    "vendor": "Ubiquiti",
+    "model": "Hardware Físico / VM",
+    "location": "Cuarto Piso",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:25 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:25 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1792090298182",
+    "name": "DW-610",
+    "hostname": "host-10-100-30-248",
+    "ipAddress": "10.100.30.248",
+    "macAddress": "00:1A:53:57:95:28",
+    "type": "ip_phone",
+    "vendor": "Denwa",
+    "model": "Hardware Físico / VM",
+    "location": "Oficina Data Center",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1794924376455",
+    "name": "AP  1ER PISO PASILLO",
+    "hostname": "host-10-100-30-58",
+    "ipAddress": "10.100.30.58",
+    "macAddress": "00:1A:50:46:59:27",
+    "type": "switch_router",
+    "vendor": "CAMBIUM",
+    "model": "Hardware Físico / VM",
+    "location": "PRIMER PISO",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1794924528052",
+    "name": "AP 1ER PISO NOC",
+    "hostname": "host-10-100-30-93",
+    "ipAddress": "10.100.30.93",
+    "macAddress": "00:1A:75:84:11:64",
+    "type": "switch_router",
+    "vendor": "CAMBIUM",
+    "model": "Hardware Físico / VM",
+    "location": "PRIMER PISO NOC",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:31 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1794924658343",
+    "name": "AP PB",
+    "hostname": "host-10-100-30-160",
+    "ipAddress": "10.100.30.160",
+    "macAddress": "00:1A:63:62:46:43",
+    "type": "switch_router",
+    "vendor": "CAMBIUM",
+    "model": "Hardware Físico / VM",
+    "location": "PLANTA BAJA",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:26 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:32 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1794924839518",
+    "name": "AP 2DO PISO PRENSA",
+    "hostname": "host-10-100-30-51",
+    "ipAddress": "10.100.30.51",
+    "macAddress": "00:1A:55:81:86:31",
+    "type": "switch_router",
+    "vendor": "CAMBIUM",
+    "model": "Hardware Físico / VM",
+    "location": "SEGUNDO PISO",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:32 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1794924981208",
+    "name": "AP 2DO PISO GERENCIA",
+    "hostname": "host-10-100-30-77",
+    "ipAddress": "10.100.30.77",
+    "macAddress": "00:1A:62:28:86:27",
+    "type": "switch_router",
+    "vendor": "CAMBIUM",
+    "model": "Hardware Físico / VM",
+    "location": "SEGUNDO PISO",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:32 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1794925356268",
+    "name": "AP 3ER PISO RRHH",
+    "hostname": "host-10-100-30-54",
+    "ipAddress": "10.100.30.54",
+    "macAddress": "00:1A:87:23:70:54",
+    "type": "switch_router",
+    "vendor": "CAMBIUM",
+    "model": "Hardware Físico / VM",
+    "location": "TERCER PISO",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:32 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1794925433610",
+    "name": "AP 3ER PISO GERENCIA",
+    "hostname": "host-10-100-30-169",
+    "ipAddress": "10.100.30.169",
+    "macAddress": "00:1A:41:77:13:75",
+    "type": "switch_router",
+    "vendor": "CAMBIUM",
+    "model": "Hardware Físico / VM",
+    "location": "TERCER PISO",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:32 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1794925502747",
+    "name": "AP 3ER PISO CONTABLE",
+    "hostname": "host-10-100-30-55",
+    "ipAddress": "10.100.30.55",
+    "macAddress": "00:1A:45:89:69:47",
+    "type": "switch_router",
+    "vendor": "CAMBIUM",
+    "model": "Hardware Físico / VM",
+    "location": "TERCER PISO",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:32 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1794925649829",
+    "name": "AP 2DO PISO PASILLO",
+    "hostname": "host-10-100-30-52",
+    "ipAddress": "10.100.30.52",
+    "macAddress": "00:1A:94:78:96:92",
+    "type": "switch_router",
+    "vendor": "CAMBIUM",
+    "model": "Hardware Físico / VM",
+    "location": "SEGUNDO PISO",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:32 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1794925772072",
+    "name": "AP 4TO PISO COMERCIAL",
+    "hostname": "host-10-100-30-69",
+    "ipAddress": "10.100.30.69",
+    "macAddress": "00:1A:54:13:26:49",
+    "type": "switch_router",
+    "vendor": "CAMBIUM",
+    "model": "Hardware Físico / VM",
+    "location": "CUARTO PISO",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:56 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:32 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1794925849625",
+    "name": "AP 4TO PISO PASILLO",
+    "hostname": "host-10-100-30-71",
+    "ipAddress": "10.100.30.71",
+    "macAddress": "00:1A:18:63:67:36",
+    "type": "switch_router",
+    "vendor": "CAMBIUM",
+    "model": "Hardware Físico / VM",
+    "location": "CUARTO PISO",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:36 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:32 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1794925920645",
+    "name": "AP 4TO PISO PRESIDENCIA",
+    "hostname": "host-10-100-30-70",
+    "ipAddress": "10.100.30.70",
+    "macAddress": "00:1A:87:90:70:22",
+    "type": "switch_router",
+    "vendor": "CAMBIUM",
+    "model": "Hardware Físico / VM",
+    "location": "CUARTO PISO",
+    "rackPosition": "Rack 1 - U12",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:06 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:09:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:20 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:32 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1796420955998",
+    "name": "10.100.132.185",
+    "hostname": "host-10-100-132-185",
+    "ipAddress": "10.100.132.185",
+    "macAddress": "00:1A:59:72:26:14",
+    "type": "ip_phone",
+    "vendor": "Teléfono IP SIP / PBX",
+    "model": "Descubierto en Red Real",
+    "location": "Red Local",
+    "rackPosition": "Auto",
+    "status": "offline",
+    "uptimeDays": 0,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:49 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:10:00 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:24 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:32 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1796421444369",
+    "name": "10.100.132.187",
+    "hostname": "host-10-100-132-187",
+    "ipAddress": "10.100.132.187",
+    "macAddress": "00:1A:31:10:60:63",
+    "type": "ip_phone",
+    "vendor": "Teléfono IP SIP / PBX",
+    "model": "Descubierto en Red Real",
+    "location": "Red Local",
+    "rackPosition": "Auto",
+    "status": "offline",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "always_active_24_7",
+    "sleepScheduleEnabled": false,
+    "sleepScheduleTag": "Perfil 2: Siempre Activo 24/7",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:49 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:10:00 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:24 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:32 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "¡FALLA CRÍTICA 24/7! Equipo de Infraestructura Fuera de Línea",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  },
+  {
+    "id": "dev-1796426996279",
+    "name": "10.100.132.14",
+    "hostname": "host-10-100-132-14",
+    "ipAddress": "10.100.132.14",
+    "macAddress": "00:1A:26:96:79:12",
+    "type": "ip_phone",
+    "vendor": "Teléfono IP SIP / PBX",
+    "model": "Descubierto en Red Real",
+    "location": "Red Local",
+    "rackPosition": "Auto",
+    "status": "modo_descanso",
+    "uptimeDays": 1,
+    "lastPolled": "9:47:24 PM",
+    "snmpVersion": "v2c",
+    "availabilityProfile": "scheduled_sleep",
+    "sleepScheduleEnabled": true,
+    "sleepScheduleTag": "Perfil 1: Modo Descanso",
+    "isMaintenance": false,
+    "ping": {
+      "currentLatencyMs": 0,
+      "minLatencyMs": 0,
+      "maxLatencyMs": 0,
+      "packetLossPercent": 100,
+      "jitterMs": 0,
+      "history": [
+        {
+          "time": "7:45:14 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:24 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:34 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:44 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:45:54 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:04 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:15 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "7:46:35 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:24:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:45 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:25:55 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:05 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:15 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:25 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "1:26:35 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:08:49 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:10:00 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:27:24 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "8:29:32 AM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:19:31 PM",
+          "latency": 0,
+          "loss": 100
+        },
+        {
+          "time": "9:47:24 PM",
+          "latency": 0,
+          "loss": 100
+        }
+      ]
+    },
+    "sleepStatusNote": "Modo Descanso Programado (Apagado legítimo nocturno)",
+    "locationId": "loc-edificio-central",
+    "locationGroup": "nodo",
+    "locationName": "Edificio Central"
+  }
+]
