@@ -355,6 +355,7 @@ export interface QuickDiagnosticResult {
   executionDurationMs: number;
   overallStatus: 'optimal' | 'warning' | 'critical' | 'unreachable';
   summary: string;
+  aiAnalysis?: string;
   ping: RealPingResult;
   traceroute: TracerouteResult;
   snmp: SnmpDiagnosticResult;

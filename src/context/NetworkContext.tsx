@@ -63,6 +63,7 @@ interface NetworkContextType {
   lastPolledAt: string;
   isPollingActive: boolean;
   isScanningNow: boolean;
+  bulkProbeProgress: { active: boolean; completed: number; total: number };
   soundEnabled: boolean;
   setSoundEnabled: (enabled: boolean) => void;
   acknowledgeAlert: (alertId: string, user?: string) => void;
@@ -150,6 +151,16 @@ const NetworkContext = createContext<NetworkContextType | undefined>(undefined);
 
 export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [devices, setDevices] = useState<NetworkDevice[]>([]);
+  const devicesRef = useRef<NetworkDevice[]>([]);
+  useEffect(() => {
+    devicesRef.current = devices;
+  }, [devices]);
+  const [bulkProbeProgress, setBulkProbeProgress] = useState<{ active: boolean; completed: number; total: number }>({
+    active: false,
+    completed: 0,
+    total: 0
+  });
+  const bulkQueueActiveRef = useRef<boolean>(false);
   const [alertRules, setAlertRules] = useState<AlertRule[]>(() => {
     try {
       const saved = localStorage.getItem('elektroi_alert_rules');
@@ -524,54 +535,6 @@ export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
   }, []);
 
-  // Fetch initial real devices and interfaces from server on mount
-  useEffect(() => {
-    async function initRealBackend() {
-      try {
-        const [devRes, ifaceRes, sleepRes] = await Promise.all([
-          fetch('/api/network/devices'),
-          fetch('/api/network/interfaces'),
-          fetch('/api/network/sleep-schedule')
-        ]);
-
-        if (devRes.ok) {
-          const devData = await safeJsonParse(devRes);
-          if (devData) {
-            if (Array.isArray(devData.devices)) {
-              setDevices(prev => (prev.length === 0 ? devData.devices : prev));
-            }
-            if (Array.isArray(devData.locations) && devData.locations.length > 0) {
-              setLocations(devData.locations);
-            }
-            if (Array.isArray(devData.alerts)) {
-              setActiveAlerts(prev => (prev.length === 0 ? devData.alerts : prev));
-            }
-            if (Array.isArray(devData.logs)) {
-              setAuditLogs(prev => (prev.length === 0 ? devData.logs : prev));
-            }
-          }
-        }
-
-        if (ifaceRes.ok) {
-          const ifaceData = await ifaceRes.json();
-          if (ifaceData.interfaces) {
-            setServerInterfaces(ifaceData.interfaces);
-          }
-        }
-
-        if (sleepRes.ok) {
-          const sleepData = await sleepRes.json();
-          if (sleepData.config) setSleepConfig(sleepData.config);
-          if (sleepData.status) setSleepStatus(sleepData.status);
-        }
-      } catch (err) {
-        console.warn('Real backend not ready yet, using memory store:', err);
-      }
-    }
-
-    initRealBackend();
-  }, []);
-
   const isDeviceEqual = (p: NetworkDevice, n: NetworkDevice): boolean => {
     return (
       p.status === n.status &&
@@ -620,9 +583,9 @@ export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ child
       hour12: false
     });
 
-  const applyServerSnapshot = useCallback((data: any) => {
+  const applyServerSnapshot = useCallback((data: any, options: { includeDevices?: boolean } = {}) => {
     if (!data) return;
-    if (Array.isArray(data.devices)) {
+    if (options.includeDevices && Array.isArray(data.devices)) {
       setDevices(prevDevices => mergePolledDevices(prevDevices, data.devices));
 
       // Persistencia de UI: Keep open modal device updated in-place without resetting modal tabs/inputs
@@ -662,19 +625,213 @@ export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
   }, []);
 
-  const syncSnapshotFromServer = useCallback(async () => {
+  const syncMetadataFromServer = useCallback(async () => {
     try {
-      const res = await fetch('/api/network/devices');
-      if (res.ok) {
-        const data = await safeJsonParse(res);
-        applyServerSnapshot(data);
+      const [devRes, sleepRes] = await Promise.all([
+        fetch('/api/network/devices'),
+        fetch('/api/network/sleep-schedule')
+      ]);
+      if (devRes.ok) {
+        const data = await safeJsonParse(devRes);
+        applyServerSnapshot(data, { includeDevices: false });
+      }
+      if (sleepRes.ok) {
+        const sleepData = await safeJsonParse(sleepRes);
+        if (sleepData) {
+          if (sleepData.config) setSleepConfig(sleepData.config);
+          if (sleepData.status) setSleepStatus(sleepData.status);
+        }
       }
     } catch {
-      // ignore transient poll-sync read error
+      // ignore transient metadata sync error
     }
   }, [applyServerSnapshot]);
 
+  // Probe a single device with a mandatory 3-second AbortController timeout and try/catch/finally.
+  // Always resolves to a concrete status (ONLINE / OFFLINE) via functional state updates — never stuck in INICIANDO.
+  const probeSingleDeviceWithTimeout = useCallback(async (dev: NetworkDevice): Promise<void> => {
+    const PROBE_TIMEOUT_MS = 3000;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), PROBE_TIMEOUT_MS);
+    let nextDevice: NetworkDevice | null = null;
+
+    try {
+      const res = await fetch(`/api/network/devices/${encodeURIComponent(dev.id)}/probe`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const data = await safeJsonParse(res);
+      if (data && data.device) {
+        nextDevice = data.device as NetworkDevice;
+      } else {
+        throw new Error('Respuesta inválida del servidor en sondeo individual');
+      }
+    } catch {
+      const fallbackTime = formatCheckTime();
+      const prevHistory = dev.ping?.history || [];
+      nextDevice = {
+        ...dev,
+        status: dev.isMaintenance ? 'maintenance' : 'offline',
+        uptimeDays: 0,
+        lastPolled: fallbackTime,
+        ping: {
+          currentLatencyMs: 0,
+          minLatencyMs: 0,
+          maxLatencyMs: 0,
+          packetLossPercent: 100,
+          jitterMs: 0,
+          history: [...prevHistory.slice(-24), { time: fallbackTime, latency: 0, loss: 100 }]
+        }
+      };
+    } finally {
+      clearTimeout(timeoutId);
+      const baseFallbackTime = formatCheckTime();
+      const resolvedDevice: NetworkDevice = nextDevice ?? {
+        ...dev,
+        status: dev.isMaintenance ? 'maintenance' : 'offline',
+        uptimeDays: 0,
+        lastPolled: baseFallbackTime,
+        ping: {
+          currentLatencyMs: 0,
+          minLatencyMs: 0,
+          maxLatencyMs: 0,
+          packetLossPercent: 100,
+          jitterMs: 0,
+          history: dev.ping?.history || []
+        }
+      };
+      // Strict safeguard: never leave any checked device stuck in 'esperando_encendido' (INICIANDO)
+      const safeFinalDevice: NetworkDevice =
+        resolvedDevice.status === 'esperando_encendido'
+          ? { ...resolvedDevice, status: resolvedDevice.isMaintenance ? 'maintenance' : 'offline' }
+          : resolvedDevice;
+
+      setDevices(prev => prev.map(existing => (existing.id === dev.id ? safeFinalDevice : existing)));
+      setSelectedDevice(prev =>
+        prev && prev.id === dev.id && !isDeviceEqual(prev, safeFinalDevice)
+          ? { ...prev, ...safeFinalDevice }
+          : prev
+      );
+    }
+  }, []);
+
+  // Concurrency queue: max 5 devices in parallel, 200ms delay between batches
+  const runBatchedDeviceQueue = useCallback(
+    async (targets: NetworkDevice[], options: { trackBulkProgress?: boolean } = {}) => {
+      if (!targets || targets.length === 0) return;
+
+      const BATCH_SIZE = 5;
+      const BATCH_DELAY_MS = 200;
+      const trackProgress = Boolean(options.trackBulkProgress);
+
+      if (trackProgress) {
+        bulkQueueActiveRef.current = true;
+        setBulkProbeProgress({ active: true, completed: 0, total: targets.length });
+      }
+
+      let completed = 0;
+      try {
+        for (let i = 0; i < targets.length; i += BATCH_SIZE) {
+          const batch = targets.slice(i, i + BATCH_SIZE);
+          await Promise.all(batch.map(dev => probeSingleDeviceWithTimeout(dev)));
+          completed += batch.length;
+
+          if (trackProgress) {
+            setBulkProbeProgress({ active: true, completed, total: targets.length });
+          }
+
+          if (i + BATCH_SIZE < targets.length) {
+            await new Promise(resolve => setTimeout(resolve, BATCH_DELAY_MS));
+          }
+        }
+      } finally {
+        if (trackProgress) {
+          bulkQueueActiveRef.current = false;
+          setBulkProbeProgress({ active: false, completed: 0, total: 0 });
+        }
+      }
+    },
+    [probeSingleDeviceWithTimeout]
+  );
+
+  // Fetch initial real devices and interfaces from server on mount, then run silent initial check
+  useEffect(() => {
+    if (hasStartedInitialScanRef.current) return;
+    hasStartedInitialScanRef.current = true;
+
+    async function initRealBackendAndScan() {
+      let initialDevices: NetworkDevice[] = [];
+      try {
+        const [devRes, ifaceRes, sleepRes] = await Promise.all([
+          fetch('/api/network/devices'),
+          fetch('/api/network/interfaces'),
+          fetch('/api/network/sleep-schedule')
+        ]);
+
+        if (devRes.ok) {
+          const devData = await safeJsonParse(devRes);
+          if (devData) {
+            if (Array.isArray(devData.devices)) {
+              initialDevices = devData.devices;
+              devicesRef.current = devData.devices;
+              setDevices(prev => (prev.length === 0 ? devData.devices : prev));
+            }
+            if (Array.isArray(devData.locations) && devData.locations.length > 0) {
+              setLocations(devData.locations);
+            }
+            if (Array.isArray(devData.alerts)) {
+              setActiveAlerts(prev => (prev.length === 0 ? devData.alerts : prev));
+            }
+            if (Array.isArray(devData.logs)) {
+              setAuditLogs(prev => (prev.length === 0 ? devData.logs : prev));
+            }
+          }
+        }
+
+        if (ifaceRes.ok) {
+          const ifaceData = await ifaceRes.json();
+          if (ifaceData.interfaces) {
+            setServerInterfaces(ifaceData.interfaces);
+          }
+        }
+
+        if (sleepRes.ok) {
+          const sleepData = await sleepRes.json();
+          if (sleepData.config) setSleepConfig(sleepData.config);
+          if (sleepData.status) setSleepStatus(sleepData.status);
+        }
+      } catch (err) {
+        console.warn('Real backend not ready yet, using memory store:', err);
+      }
+
+      try {
+        await fetch('/api/network/settings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pollingInterval: 0 })
+        });
+      } catch {}
+
+      if (initialDevices.length > 0 && isRealEngineActive) {
+        await runBatchedDeviceQueue(initialDevices);
+        await syncMetadataFromServer();
+        setLastPolledAt(formatCheckTime());
+      }
+    }
+
+    void initRealBackendAndScan();
+    // Run once on initial mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const executePoll = useCallback(async (silent = false) => {
+    if (silent && bulkQueueActiveRef.current) {
+      return;
+    }
     if (inFlightManualPollRef.current) {
       return inFlightManualPollRef.current;
     }
@@ -684,38 +841,28 @@ export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ child
         if (!silent) {
           setIsScanningNow(true);
         }
-        const progressTimer = !silent
-          ? setInterval(() => {
-              syncSnapshotFromServer();
-            }, 1500)
-          : null;
         try {
-          const [res, sleepRes] = await Promise.all([
-            fetch('/api/network/poll', { method: 'POST' }),
-            fetch('/api/network/sleep-schedule')
-          ]);
-          if (res.ok) {
-            const data = await safeJsonParse(res);
-            applyServerSnapshot(data);
-          } else {
-            await syncSnapshotFromServer();
-          }
-          if (sleepRes && sleepRes.ok) {
-            const sleepData = await safeJsonParse(sleepRes);
-            if (sleepData) {
-              if (sleepData.config) setSleepConfig(sleepData.config);
-              if (sleepData.status) setSleepStatus(sleepData.status);
+          let targets = devicesRef.current;
+          if (targets.length === 0) {
+            const devRes = await fetch('/api/network/devices');
+            if (devRes.ok) {
+              const data = await safeJsonParse(devRes);
+              if (data && Array.isArray(data.devices)) {
+                targets = data.devices;
+                applyServerSnapshot(data, { includeDevices: true });
+              }
             }
+          }
+
+          if (targets.length > 0) {
+            await runBatchedDeviceQueue(targets);
+            await syncMetadataFromServer();
           }
           setLastPolledAt(formatCheckTime());
         } catch (err) {
-          // Manejo de Errores JSON & Network: sincronizar estado real desde /api/network/devices como respaldo
           console.warn('Backend poll failed or connection was closed, syncing latest snapshot:', err);
-          await syncSnapshotFromServer();
+          await syncMetadataFromServer();
         } finally {
-          if (progressTimer) {
-            clearInterval(progressTimer);
-          }
           if (!silent) {
             setIsScanningNow(false);
           }
@@ -728,7 +875,7 @@ export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
 
     setLastPolledAt(formatCheckTime());
-  }, [isRealEngineActive, applyServerSnapshot, syncSnapshotFromServer]);
+  }, [isRealEngineActive, applyServerSnapshot, runBatchedDeviceQueue, syncMetadataFromServer]);
 
   const manualPoll = useCallback(async () => {
     return executePoll(false);
@@ -737,28 +884,6 @@ export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const silentPoll = useCallback(async () => {
     return executePoll(true);
   }, [executePoll]);
-
-  // Automatic silent initial check on startup without disrupting UI
-  useEffect(() => {
-    if (hasStartedInitialScanRef.current) return;
-    hasStartedInitialScanRef.current = true;
-
-    async function syncAndInitialScan() {
-      try {
-        await fetch('/api/network/settings', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ pollingInterval: 0 })
-        });
-      } catch {}
-
-      await silentPoll();
-    }
-
-    syncAndInitialScan();
-    // Run once on initial mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   const pollingMode: PollingMode = pollingInterval > 0 ? 'auto' : 'manual';
 
@@ -857,7 +982,7 @@ export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const res = await fetch('/api/network/devices/bulk', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(params)
+        body: JSON.stringify({ ...params, deferProbe: true })
       });
       if (res.ok) {
         const data = await safeJsonParse(res);
@@ -871,11 +996,14 @@ export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ child
             'Lote IPs',
             'device_added',
             'info',
-            `Importación masiva completada: ${data.devices.length} equipos guardados en el sistema.${data.skipped?.length ? ` (${data.skipped.length} omitidos)` : ''}`
+            `Importación masiva guardada: ${data.devices.length} equipos en cola de verificación (lotes de 5).${data.skipped?.length ? ` (${data.skipped.length} omitidos)` : ''}`
           );
-          if (data.devices.some((d: NetworkDevice) => d.status === 'esperando_encendido')) {
-            void manualPoll();
-          }
+          // Process newly imported devices in sequential batches of max 5 (200ms pause, 3s AbortController timeout)
+          void (async () => {
+            await runBatchedDeviceQueue(data.devices, { trackBulkProgress: true });
+            await syncMetadataFromServer();
+            setLastPolledAt(formatCheckTime());
+          })();
         }
         return { success: true, count: data.count || 0, devices: data.devices || [], skipped: data.skipped || [] };
       } else {
@@ -888,7 +1016,7 @@ export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ child
       addLog('Lote IPs', 'user_action', 'critical', `Error al importar lote: ${message}`);
       return { success: false, count: 0, devices: [], skipped: [], error: message };
     }
-  }, [addLog, manualPoll]);
+  }, [addLog, runBatchedDeviceQueue, syncMetadataFromServer]);
 
   const deleteRealDevice = useCallback(async (id: string): Promise<boolean> => {
     try {
@@ -1513,6 +1641,7 @@ export const NetworkProvider: React.FC<{ children: React.ReactNode }> = ({ child
         lastPolledAt,
         isPollingActive: pollingInterval > 0,
         isScanningNow,
+        bulkProbeProgress,
         soundEnabled,
         setSoundEnabled,
         acknowledgeAlert,

@@ -554,7 +554,7 @@ export function resolveHostedGroupFromFileName(fileName?: string): string | unde
 }
 
 export const BulkImportModal: React.FC<BulkImportModalProps> = ({ isOpen, onClose }) => {
-  const { devices, locations, createLocation, addRealDevicesBulk } = useNetwork();
+  const { devices, locations, createLocation, addRealDevicesBulk, bulkProbeProgress } = useNetwork();
 
   const [rawText, setRawText] = useState<string>('');
   const [selectedLocationId, setSelectedLocationId] = useState<string>('loc-edificio-central');
@@ -1030,8 +1030,27 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({ isOpen, onClos
                 ¡Importación Completada Exitosamente!
               </h4>
               <p className="text-xs text-[#555555] max-w-md mx-auto">
-                Se han incorporado <strong>{importResult.count}</strong> nuevos dispositivos al monitoreo autónomo Elektroi. El motor ha iniciado el seguimiento continuo de conectividad y métricas.
+                Se han incorporado <strong>{importResult.count}</strong> nuevos dispositivos al monitoreo autónomo. La comprobación de red se ejecuta en lotes seguros de hasta 5 equipos simultáneos.
               </p>
+              {bulkProbeProgress.active && bulkProbeProgress.total > 0 && (
+                <div className="max-w-md mx-auto mt-2 p-2 bg-[#FFFFFF] border border-[#007B4F]/30 rounded-xs text-left space-y-1">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-[#093549]">
+                    <span className="flex items-center space-x-1.5 font-semibold">
+                      <RefreshCw className="w-3 h-3 animate-spin text-[#007B4F]" />
+                      <span>Verificando lotes de 5 equipos...</span>
+                    </span>
+                    <span className="font-bold">
+                      {bulkProbeProgress.completed} / {bulkProbeProgress.total}
+                    </span>
+                  </div>
+                  <div className="w-full h-1.5 bg-[#E2E8F0] rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-[#007B4F] transition-all duration-300"
+                      style={{ width: `${Math.min(100, Math.round((bulkProbeProgress.completed / bulkProbeProgress.total) * 100))}%` }}
+                    />
+                  </div>
+                </div>
+              )}
               {importResult.skipped.length > 0 && (
                 <p className="text-[11px] text-[#8C5302] bg-[#FEF3C7] border border-[#F59E0B]/30 rounded-xs py-1 px-2.5 inline-block mt-2">
                   Se omitieron <strong>{importResult.skipped.length}</strong> direcciones por ya existir en el inventario.
@@ -1042,20 +1061,38 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({ isOpen, onClos
             {/* List preview of added devices */}
             <div className="max-h-48 overflow-y-auto border border-[#141414]/20 rounded-xs bg-[#FFFFFF] text-left text-xs font-mono p-2 space-y-1">
               {importResult.devices.slice(0, 15).map(dev => {
-                const locMeta = getDeviceLocationMeta(dev, locations);
+                const liveDev = devices.find(d => d.id === dev.id) || dev;
+                const locMeta = getDeviceLocationMeta(liveDev, locations);
+                const statusDot =
+                  liveDev.status === 'online'
+                    ? 'bg-[#0A5C28]'
+                    : liveDev.status === 'esperando_encendido'
+                    ? 'bg-[#D97706] animate-pulse'
+                    : liveDev.status === 'warning'
+                    ? 'bg-[#D97706]'
+                    : 'bg-[#9B1C1C]';
+                const statusText =
+                  liveDev.status === 'online'
+                    ? `ONLINE (${(liveDev.ping?.currentLatencyMs ?? 0).toFixed(1)} ms)`
+                    : liveDev.status === 'esperando_encendido'
+                    ? 'EN COLA'
+                    : liveDev.status === 'warning'
+                    ? `ALERTA (${(liveDev.ping?.currentLatencyMs ?? 0).toFixed(1)} ms)`
+                    : 'OFFLINE';
                 return (
-                  <div key={dev.id} className="flex items-center justify-between gap-2 px-2 py-1 bg-[#F9F9F8] rounded-xs border border-[#141414]/10">
+                  <div key={liveDev.id} className="flex items-center justify-between gap-2 px-2 py-1 bg-[#F9F9F8] rounded-xs border border-[#141414]/10">
                     <div className="flex items-center space-x-2 min-w-0">
-                      <span className={`w-2 h-2 rounded-full shrink-0 ${dev.status === 'online' ? 'bg-[#0A5C28]' : 'bg-[#9B1C1C]'}`} />
-                      {renderDeviceIcon(dev, 'w-3.5 h-3.5 text-[#141414] shrink-0')}
-                      <span className="font-bold text-[#141414] truncate">{dev.name}</span>
-                      <span className="text-[#555555] shrink-0">({dev.ipAddress})</span>
+                      <span className={`w-2 h-2 rounded-full shrink-0 ${statusDot}`} />
+                      {renderDeviceIcon(liveDev, 'w-3.5 h-3.5 text-[#141414] shrink-0')}
+                      <span className="font-bold text-[#141414] truncate">{liveDev.name}</span>
+                      <span className="text-[#555555] shrink-0">({liveDev.ipAddress})</span>
                     </div>
                     <div className="flex items-center space-x-2 shrink-0">
+                      <span className="text-[10px] font-bold text-[#334155]">{statusText}</span>
                       <span className="text-[10px] px-1.5 py-0.5 bg-[#EAE9E5] text-[#141414] border border-[#141414]/20 rounded-xs">
                         {locMeta.groupType === 'zona' ? 'Zona' : 'Nodo'}: {locMeta.name}
                       </span>
-                      <span className="text-[10px] text-[#555555] font-sans font-bold">{getDeviceTypeLabel(dev)}</span>
+                      <span className="text-[10px] text-[#555555] font-sans font-bold">{getDeviceTypeLabel(liveDev)}</span>
                     </div>
                   </div>
                 );

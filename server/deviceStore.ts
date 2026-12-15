@@ -38,6 +38,7 @@ export class DeviceStore {
   private pollIntervalSeconds = 0;
   private isPollingActive = false;
   private pollTimer: NodeJS.Timeout | null = null;
+  private saveDebounceTimer: NodeJS.Timeout | null = null;
   private isCurrentlyPolling = false;
   private inFlightPollPromise: Promise<NetworkDevice[]> | null = null;
 
@@ -112,6 +113,10 @@ export class DeviceStore {
         d.locationGroup = matchedLoc.groupType;
         stateChanged = true;
       }
+      if (d.status === 'esperando_encendido') {
+        d.status = d.isMaintenance ? 'maintenance' : 'offline';
+        stateChanged = true;
+      }
     });
 
     if (stateChanged) {
@@ -131,11 +136,23 @@ export class DeviceStore {
   }
 
   private saveDevices() {
+    if (this.saveDebounceTimer) {
+      clearTimeout(this.saveDebounceTimer);
+      this.saveDebounceTimer = null;
+    }
     try {
       fs.writeFileSync(DEVICES_FILE, JSON.stringify(this.devices, null, 2), 'utf-8');
     } catch (err) {
       console.error('Error saving devices to disk:', err);
     }
+  }
+
+  private scheduleSaveDevices() {
+    if (this.saveDebounceTimer) return;
+    this.saveDebounceTimer = setTimeout(() => {
+      this.saveDebounceTimer = null;
+      this.saveDevices();
+    }, 300);
   }
 
   public getDevices(): NetworkDevice[] {
@@ -278,7 +295,10 @@ export class DeviceStore {
     return newDevice;
   }
 
-  public async addDevicesBulk(devicesInput: Array<Partial<NetworkDevice> & { ipAddress: string }>): Promise<{ added: NetworkDevice[]; skipped: string[] }> {
+  public async addDevicesBulk(
+    devicesInput: Array<Partial<NetworkDevice> & { ipAddress: string }>,
+    options: { deferProbe?: boolean } = {}
+  ): Promise<{ added: NetworkDevice[]; skipped: string[] }> {
     const added: NetworkDevice[] = [];
     const skipped: string[] = [];
     const existingIps = new Set(this.devices.map(d => d.ipAddress.toLowerCase().trim()));
@@ -348,52 +368,27 @@ export class DeviceStore {
     if (added.length > 0) {
       this.saveDevices();
 
-      // For batches <= 64, perform fast concurrent initial probe immediately so status leaves "INICIANDO" right away
-      if (added.length <= 64) {
-        await Promise.all(
-          added.map(async (dev) => {
-            const ping = await pingHost(dev.ipAddress, 1, 1, 450).catch(() => ({
-              online: false,
-              latencyMs: 0,
-              minLatencyMs: 0,
-              maxLatencyMs: 0,
-              packetLossPercent: 100,
-              jitterMs: 0
-            }));
-            const probeTime = new Date().toLocaleTimeString();
-            const isOnline = ping.online && ping.packetLossPercent < 100;
-            const sleepEval = sleepScheduleStore.evaluateDeviceState(dev, isOnline, dev.status);
-            dev.sleepStatusNote = sleepEval.statusNote;
-            if (dev.isMaintenance) {
-              dev.status = 'maintenance';
-            } else if (!isOnline) {
-              dev.status = sleepEval.newStatus;
-            } else if (ping.latencyMs > 120) {
-              dev.status = 'critical';
-            } else if (ping.latencyMs > 60) {
-              dev.status = 'warning';
-            } else {
-              dev.status = 'online';
-            }
-            dev.uptimeDays = isOnline ? 1 : 0;
-            dev.lastPolled = probeTime;
-            dev.ping = {
-              currentLatencyMs: isOnline ? ping.latencyMs : 0,
-              minLatencyMs: ping.minLatencyMs,
-              maxLatencyMs: ping.maxLatencyMs,
-              packetLossPercent: ping.packetLossPercent,
-              jitterMs: ping.jitterMs,
-              history: [{ time: probeTime, latency: isOnline ? ping.latencyMs : 0, loss: ping.packetLossPercent }]
-            };
-          })
-        );
-        this.saveDevices();
-      } else {
-        setImmediate(() => {
-          if (!this.isCurrentlyPolling) {
-            this.pollAll().catch(err => console.error('Background initial bulk poll error:', err));
+      // When deferProbe is omitted/false (direct API callers), run batched 5-at-a-time probes with 200ms pauses
+      if (!options.deferProbe) {
+        const BATCH_SIZE = 5;
+        const BATCH_DELAY_MS = 200;
+        for (let i = 0; i < added.length; i += BATCH_SIZE) {
+          const batch = added.slice(i, i + BATCH_SIZE);
+          await Promise.all(
+            batch.map(dev =>
+              this.probeSingleDeviceInternal(dev, {
+                pingCount: 1,
+                pingTimeoutSec: 1,
+                tcpFallbackMs: 450,
+                isInitialProbe: true
+              })
+            )
+          );
+          if (i + BATCH_SIZE < added.length) {
+            await new Promise(resolve => setTimeout(resolve, BATCH_DELAY_MS));
           }
-        });
+        }
+        this.saveDevices();
       }
 
       this.addLog(
@@ -522,7 +517,192 @@ export class DeviceStore {
   }
 
   /**
-   * Run real ICMP ping & service probe on all devices concurrently
+   * Probe a single device strictly bounded under 3000ms with try/catch/finally.
+   * Guarantees device never remains stuck in 'esperando_encendido' (INICIANDO).
+   */
+  private async probeSingleDeviceInternal(
+    dev: NetworkDevice,
+    options: {
+      pingCount?: number;
+      pingTimeoutSec?: number;
+      tcpFallbackMs?: number;
+      isInitialProbe?: boolean;
+    } = {}
+  ): Promise<NetworkDevice> {
+    const pingCount = options.pingCount ?? 1;
+    const pingTimeoutSec = options.pingTimeoutSec ?? 1;
+    const tcpFallbackMs = options.tcpFallbackMs ?? 450;
+    const isInitialProbe = options.isInitialProbe ?? (dev.status === 'esperando_encendido');
+    const nowStr = new Date().toLocaleTimeString();
+
+    let probeCompletedWithoutError = false;
+
+    try {
+      const ping = await pingHost(dev.ipAddress, pingCount, pingTimeoutSec, tcpFallbackMs, 2800);
+      probeCompletedWithoutError = true;
+
+      const isOnline = ping.online && ping.packetLossPercent < 100;
+      const currentLat = isOnline ? ping.latencyMs : 0;
+      const packetLoss = ping.packetLossPercent;
+      const minLat = isOnline ? ping.minLatencyMs : 0;
+      const maxLat = isOnline ? ping.maxLatencyMs : 0;
+      const jitter = isOnline ? ping.jitterMs : 0;
+
+      const history = [...(dev.ping?.history || [])];
+      history.push({
+        time: nowStr,
+        latency: currentLat,
+        loss: packetLoss
+      });
+      if (history.length > 25) {
+        history.shift();
+      }
+
+      dev.ping = {
+        currentLatencyMs: currentLat,
+        minLatencyMs: minLat,
+        maxLatencyMs: maxLat,
+        packetLossPercent: packetLoss,
+        jitterMs: jitter,
+        history
+      };
+
+      const prevStatus = dev.status;
+      const sleepEval = sleepScheduleStore.evaluateDeviceState(dev, isOnline, prevStatus);
+      dev.sleepStatusNote = sleepEval.statusNote;
+
+      if (dev.isMaintenance) {
+        dev.status = 'maintenance';
+        this.activeAlerts = this.activeAlerts.filter(a => a.deviceId !== dev.id);
+      } else if (!isOnline) {
+        // Never leave newly imported or failed probes stuck in 'esperando_encendido' (INICIANDO)
+        dev.status = sleepEval.newStatus === 'esperando_encendido' ? 'offline' : sleepEval.newStatus;
+      } else if (packetLoss > 20 || currentLat > 120) {
+        dev.status = 'critical';
+      } else if (packetLoss > 5 || currentLat > 60) {
+        dev.status = 'warning';
+      } else {
+        dev.status = 'online';
+      }
+
+      dev.uptimeDays = isOnline ? Math.max(1, dev.uptimeDays || 1) : 0;
+      dev.lastPolled = nowStr;
+
+      if (prevStatus !== dev.status) {
+        if (dev.status === 'maintenance') {
+          this.addLog(dev.name, 'state_change', 'info', `[Modo Mantenimiento] ${dev.name} (${dev.ipAddress}): ${sleepEval.statusNote}`);
+          this.activeAlerts = this.activeAlerts.filter(a => a.deviceId !== dev.id);
+        } else if (dev.status === 'modo_descanso') {
+          this.addLog(dev.name, 'state_change', 'info', `[Modo Descanso] ${dev.name} (${dev.ipAddress}): ${sleepEval.statusNote}. Alertas de desconexión suprimidas.`);
+          this.activeAlerts = this.activeAlerts.filter(a => !(a.deviceId === dev.id && (a.title.includes('Fuera de Línea') || a.title.includes('Falla de Encendido'))));
+        } else if (dev.status === 'descanso_probable') {
+          this.addLog(dev.name, 'state_change', 'info', `[Descanso Probable] ${dev.name} (${dev.ipAddress}): Transición de apagado 13:00 - 14:00 hs. Alerta crítica suprimida.`);
+          this.activeAlerts = this.activeAlerts.filter(a => !(a.deviceId === dev.id && (a.title.includes('Fuera de Línea') || a.title.includes('Falla de Encendido'))));
+        } else if (dev.status === 'offline') {
+          if (sleepEval.suppressAlert) {
+            this.addLog(dev.name, 'state_change', 'info', `[Perfil Variable] ${dev.name} (${dev.ipAddress}): Apagado no crítico. Alerta suprimida.`);
+            this.activeAlerts = this.activeAlerts.filter(a => !(a.deviceId === dev.id && (a.title.includes('Fuera de Línea') || a.title.includes('Falla de Encendido'))));
+          } else if (sleepEval.isWakeUpFailure) {
+            this.addLog(dev.name, 'device_offline', 'critical', `¡Falla de encendido matutino! ${dev.name} (${dev.ipAddress}) no respondió tras vencer tolerancia de 15 min.`);
+            this.createAlert(dev, 'critical', 'Falla de Encendido Matutino', `${dev.name} (${dev.ipAddress}) no respondió a las 07:15 hs tras ventana de tolerancia matutina.`);
+          } else {
+            this.addLog(dev.name, 'device_offline', 'critical', `¡Equipo fuera de línea! ${dev.name} (${dev.ipAddress}) no responde a ping.`);
+            this.createAlert(dev, 'critical', 'Dispositivo Fuera de Línea', `Pérdida del 100% de paquetes ICMP hacia ${dev.ipAddress}`);
+          }
+        } else if (dev.status === 'online') {
+          if (prevStatus === 'offline') {
+            this.addLog(dev.name, 'alert_resolved', 'info', `Equipo recuperado: ${dev.name} (${dev.ipAddress}) volvió a responder (${ping.latencyMs}ms).`);
+          } else if (prevStatus === 'modo_descanso' || prevStatus === 'descanso_probable' || prevStatus === 'esperando_encendido' || prevStatus === 'maintenance') {
+            this.addLog(dev.name, 'state_change', 'info', `Equipo activo y operativo: ${dev.name} (${dev.ipAddress}) telemetría recibida.`);
+          }
+          this.activeAlerts = this.activeAlerts.filter(a => !(a.deviceId === dev.id && (a.title.includes('Fuera de Línea') || a.title.includes('Falla de Encendido'))));
+        }
+      }
+
+      const isAlertsSuppressed =
+        dev.status === 'modo_descanso' ||
+        dev.status === 'descanso_probable' ||
+        dev.status === 'maintenance' ||
+        (dev.availabilityProfile === 'occasional_variable' && !isOnline);
+
+      if (!isAlertsSuppressed) {
+        for (const rule of this.alertRules) {
+          if (!rule.enabled) continue;
+          if (rule.deviceType !== 'all' && dev.type !== rule.deviceType) continue;
+
+          if (rule.metricKey === 'currentLatencyMs' || rule.metricKey === 'latency') {
+            const thresh = Number(rule.threshold);
+            if (dev.ping.currentLatencyMs > thresh) {
+              this.createAlert(
+                dev,
+                rule.severity,
+                `Latencia Crítica RTT (${dev.ping.currentLatencyMs}ms > ${thresh}ms)`,
+                `La latencia ICMP hacia ${dev.name} (${dev.ipAddress}) superó el umbral de ${thresh}ms (Actual: ${dev.ping.currentLatencyMs}ms)`
+              );
+            }
+          } else if (rule.metricKey === 'cpuUsagePercent' && dev.serverMetrics) {
+            const thresh = Number(rule.threshold);
+            if (dev.serverMetrics.cpuUsagePercent > thresh) {
+              this.createAlert(
+                dev,
+                rule.severity,
+                `Uso de CPU Excesivo (${dev.serverMetrics.cpuUsagePercent}% > ${thresh}%)`,
+                `El uso de CPU en ${dev.name} (${dev.ipAddress}) superó el umbral de ${thresh}% (Actual: ${dev.serverMetrics.cpuUsagePercent}%)`
+              );
+            }
+          }
+        }
+      }
+
+      if (dev.serverMetrics && dev.serverMetrics.services && isOnline) {
+        for (const svc of dev.serverMetrics.services) {
+          const portResult = await checkTcpPort(dev.ipAddress, svc.port, 700);
+          svc.status = portResult.open ? 'running' : 'stopped';
+          svc.latencyMs = portResult.latencyMs;
+          svc.lastChecked = nowStr;
+        }
+      }
+    } catch (err) {
+      console.error(`Error polling device ${dev.name} (${dev.ipAddress}):`, err);
+      dev.status = dev.isMaintenance ? 'maintenance' : 'offline';
+      dev.uptimeDays = 0;
+      dev.ping = {
+        currentLatencyMs: 0,
+        minLatencyMs: 0,
+        maxLatencyMs: 0,
+        packetLossPercent: 100,
+        jitterMs: 0,
+        history: [...(dev.ping?.history || []).slice(-24), { time: nowStr, latency: 0, loss: 100 }]
+      };
+      dev.lastPolled = nowStr;
+    } finally {
+      if (!probeCompletedWithoutError || (dev.status as string) === 'esperando_encendido') {
+        dev.status = dev.isMaintenance ? 'maintenance' : 'offline';
+      }
+      if (!dev.lastPolled) {
+        dev.lastPolled = nowStr;
+      }
+    }
+
+    return dev;
+  }
+
+  public async probeDeviceById(id: string): Promise<NetworkDevice | null> {
+    const dev = this.devices.find(d => d.id === id);
+    if (!dev) return null;
+
+    await this.probeSingleDeviceInternal(dev, {
+      pingCount: 1,
+      pingTimeoutSec: 1,
+      tcpFallbackMs: 450,
+      isInitialProbe: dev.status === 'esperando_encendido'
+    });
+    this.scheduleSaveDevices();
+    return dev;
+  }
+
+  /**
+   * Run real ICMP ping & service probe on all devices in batches of max 5 with 200ms chunk delay
    */
   public async pollAll(): Promise<NetworkDevice[]> {
     if (this.inFlightPollPromise) {
@@ -536,148 +716,24 @@ export class DeviceStore {
         const pingCount = snapshot.length > 15 ? 1 : 2;
         const pingTimeoutSec = snapshot.length > 15 ? 1 : 2;
         const tcpFallbackMs = snapshot.length > 15 ? 450 : 600;
-        const CONCURRENCY = 64;
-
-      const pollSingleDevice = async (dev: NetworkDevice) => {
-        try {
-          const ping = await pingHost(dev.ipAddress, pingCount, pingTimeoutSec, tcpFallbackMs);
-          const nowStr = new Date().toLocaleTimeString();
-
-          // Evaluate real ping results directly from ICMP probe
-          const isOnline = ping.online;
-          const currentLat = ping.latencyMs;
-          const packetLoss = ping.packetLossPercent;
-          const minLat = ping.minLatencyMs;
-          const maxLat = ping.maxLatencyMs;
-          const jitter = ping.jitterMs;
-
-          // Update ping metrics & history
-          const history = [...(dev.ping?.history || [])];
-          history.push({
-            time: nowStr,
-            latency: isOnline ? currentLat : 0,
-            loss: packetLoss
-          });
-          if (history.length > 25) {
-            history.shift();
-          }
-
-          dev.ping = {
-            currentLatencyMs: isOnline ? currentLat : 0,
-            minLatencyMs: minLat,
-            maxLatencyMs: maxLat,
-            packetLossPercent: packetLoss,
-            jitterMs: jitter,
-            history
-          };
-
-          const prevStatus = dev.status;
-
-          // Check sleep schedule evaluation
-          const sleepEval = sleepScheduleStore.evaluateDeviceState(dev, isOnline && packetLoss < 100, prevStatus);
-          dev.sleepStatusNote = sleepEval.statusNote;
-
-          // Determine status based on metrics and sleep schedule
-          if (dev.isMaintenance) {
-            dev.status = 'maintenance';
-            this.activeAlerts = this.activeAlerts.filter(a => a.deviceId !== dev.id);
-          } else if (!isOnline || packetLoss === 100) {
-            dev.status = sleepEval.newStatus;
-          } else if (packetLoss > 20 || currentLat > 120) {
-            dev.status = 'critical';
-          } else if (packetLoss > 5 || currentLat > 60) {
-            dev.status = 'warning';
-          } else {
-            dev.status = 'online';
-          }
-
-          dev.lastPolled = nowStr;
-
-          // Check if status changed and fire alerts/logs
-          if (prevStatus !== dev.status) {
-            if (dev.status === 'maintenance') {
-              this.addLog(dev.name, 'state_change', 'info', `[Modo Mantenimiento] ${dev.name} (${dev.ipAddress}): ${sleepEval.statusNote}`);
-              this.activeAlerts = this.activeAlerts.filter(a => a.deviceId !== dev.id);
-            } else if (dev.status === 'modo_descanso') {
-              this.addLog(dev.name, 'state_change', 'info', `[Modo Descanso] ${dev.name} (${dev.ipAddress}): ${sleepEval.statusNote}. Alertas de desconexión suprimidas.`);
-              this.activeAlerts = this.activeAlerts.filter(a => !(a.deviceId === dev.id && (a.title.includes('Fuera de Línea') || a.title.includes('Falla de Encendido'))));
-            } else if (dev.status === 'descanso_probable') {
-              this.addLog(dev.name, 'state_change', 'info', `[Descanso Probable] ${dev.name} (${dev.ipAddress}): Transición de apagado 13:00 - 14:00 hs. Alerta crítica suprimida.`);
-              this.activeAlerts = this.activeAlerts.filter(a => !(a.deviceId === dev.id && (a.title.includes('Fuera de Línea') || a.title.includes('Falla de Encendido'))));
-            } else if (dev.status === 'esperando_encendido') {
-              this.addLog(dev.name, 'state_change', 'info', `[Tolerancia Despertar] ${dev.name} (${dev.ipAddress}): Esperando encendido matutino (07:00 a 07:15 hs).`);
-            } else if (dev.status === 'offline') {
-              if (sleepEval.suppressAlert) {
-                this.addLog(dev.name, 'state_change', 'info', `[Perfil Variable] ${dev.name} (${dev.ipAddress}): Apagado no crítico. Alerta suprimida.`);
-                this.activeAlerts = this.activeAlerts.filter(a => !(a.deviceId === dev.id && (a.title.includes('Fuera de Línea') || a.title.includes('Falla de Encendido'))));
-              } else if (sleepEval.isWakeUpFailure) {
-                this.addLog(dev.name, 'device_offline', 'critical', `¡Falla de encendido matutino! ${dev.name} (${dev.ipAddress}) no respondió tras vencer tolerancia de 15 min.`);
-                this.createAlert(dev, 'critical', 'Falla de Encendido Matutino', `${dev.name} (${dev.ipAddress}) no respondió a las 07:15 hs tras ventana de tolerancia matutina.`);
-              } else {
-                this.addLog(dev.name, 'device_offline', 'critical', `¡Equipo fuera de línea! ${dev.name} (${dev.ipAddress}) no responde a ping.`);
-                this.createAlert(dev, 'critical', 'Dispositivo Fuera de Línea', `Pérdida del 100% de paquetes ICMP hacia ${dev.ipAddress}`);
-              }
-            } else if (dev.status === 'online') {
-              if (prevStatus === 'offline') {
-                this.addLog(dev.name, 'alert_resolved', 'info', `Equipo recuperado: ${dev.name} (${dev.ipAddress}) volvió a responder (${ping.latencyMs}ms).`);
-              } else if (prevStatus === 'modo_descanso' || prevStatus === 'descanso_probable' || prevStatus === 'esperando_encendido' || prevStatus === 'maintenance') {
-                this.addLog(dev.name, 'state_change', 'info', `Equipo activo y operativo: ${dev.name} (${dev.ipAddress}) telemetría recibida.`);
-              }
-              this.activeAlerts = this.activeAlerts.filter(a => !(a.deviceId === dev.id && (a.title.includes('Fuera de Línea') || a.title.includes('Falla de Encendido'))));
-            }
-          }
-
-          // Evaluate configured threshold rules (only if not sleeping or in maintenance)
-          const isAlertsSuppressed = dev.status === 'modo_descanso' || dev.status === 'descanso_probable' || dev.status === 'maintenance' || (dev.availabilityProfile === 'occasional_variable' && !isOnline);
-          if (!isAlertsSuppressed) {
-            for (const rule of this.alertRules) {
-              if (!rule.enabled) continue;
-              if (rule.deviceType !== 'all' && dev.type !== rule.deviceType) continue;
-
-              if (rule.metricKey === 'currentLatencyMs' || rule.metricKey === 'latency') {
-                const thresh = Number(rule.threshold);
-                if (dev.ping.currentLatencyMs > thresh) {
-                  this.createAlert(
-                    dev,
-                    rule.severity,
-                    `Latencia Crítica RTT (${dev.ping.currentLatencyMs}ms > ${thresh}ms)`,
-                    `La latencia ICMP hacia ${dev.name} (${dev.ipAddress}) superó el umbral de ${thresh}ms (Actual: ${dev.ping.currentLatencyMs}ms)`
-                  );
-                }
-              } else if (rule.metricKey === 'cpuUsagePercent' && dev.serverMetrics) {
-                const thresh = Number(rule.threshold);
-                if (dev.serverMetrics.cpuUsagePercent > thresh) {
-                  this.createAlert(
-                    dev,
-                    rule.severity,
-                    `Uso de CPU Excesivo (${dev.serverMetrics.cpuUsagePercent}% > ${thresh}%)`,
-                    `El uso de CPU en ${dev.name} (${dev.ipAddress}) superó el umbral de ${thresh}% (Actual: ${dev.serverMetrics.cpuUsagePercent}%)`
-                  );
-                }
-              }
-            }
-          }
-
-          // If device has services (e.g. Server), check TCP ports
-          if (dev.serverMetrics && dev.serverMetrics.services) {
-            for (const svc of dev.serverMetrics.services) {
-              const portResult = await checkTcpPort(dev.ipAddress, svc.port, 1000);
-              svc.status = portResult.open ? 'running' : 'stopped';
-              svc.latencyMs = portResult.latencyMs;
-              svc.lastChecked = nowStr;
-            }
-          }
-        } catch (err) {
-          console.error(`Error polling device ${dev.name} (${dev.ipAddress}):`, err);
-          if (dev.status === 'esperando_encendido') {
-            dev.status = 'offline';
-          }
-        }
-      };
+        const CONCURRENCY = 5;
+        const BATCH_DELAY_MS = 200;
 
         for (let i = 0; i < snapshot.length; i += CONCURRENCY) {
           const chunk = snapshot.slice(i, i + CONCURRENCY);
-          await Promise.all(chunk.map(pollSingleDevice));
+          await Promise.all(
+            chunk.map(dev =>
+              this.probeSingleDeviceInternal(dev, {
+                pingCount,
+                pingTimeoutSec,
+                tcpFallbackMs,
+                isInitialProbe: dev.status === 'esperando_encendido'
+              })
+            )
+          );
+          if (i + CONCURRENCY < snapshot.length) {
+            await new Promise(resolve => setTimeout(resolve, BATCH_DELAY_MS));
+          }
         }
         this.saveDevices();
       } finally {

@@ -70,13 +70,15 @@ const COMMON_PORTS: Record<number, { name: string; type: ScannedHost['suggestedT
 
 /**
  * Execute real system ICMP Ping using /usr/bin/ping.
- * If ICMP fails, fallback to TCP port 80, then port 8080.
+ * If ICMP fails, fallback to common management TCP ports.
+ * Strictly bounded by a mandatory AbortController timeout (default 3000ms).
  */
 export function pingHost(
   host: string,
   count = 2,
   timeoutSec = 2,
-  tcpFallbackTimeoutMs = 600
+  tcpFallbackTimeoutMs = 600,
+  maxTotalTimeoutMs = 3000
 ): Promise<PingResult> {
   return new Promise((resolve) => {
     // Sanitize host input to prevent command injection
@@ -95,146 +97,191 @@ export function pingHost(
       });
     }
 
-    const isWindows = process.platform === 'win32';
-    const isDarwin = process.platform === 'darwin';
-    const cmd = isWindows
-      ? `ping -n ${count} -w ${Math.max(500, timeoutSec * 1000)} ${cleanHost}`
-      : isDarwin
-      ? `ping -c ${count} -W ${Math.max(500, timeoutSec * 1000)} -n ${cleanHost}`
-      : `ping -c ${count} -W ${timeoutSec} -n ${cleanHost}`;
+    const boundedTotalMs = Math.max(500, Math.min(3000, maxTotalTimeoutMs));
+    const controller = new AbortController();
+    let settled = false;
+    let activeChild: ReturnType<typeof exec> | null = null;
 
-    exec(
-      cmd,
-      { timeout: (timeoutSec * count + 2) * 1000 },
-      (error, stdout, stderr) => {
-        const output = (stdout || '') + (stderr || '');
+    const finish = (result: PingResult) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(hardTimer);
+      resolve(result);
+    };
 
-        // Parse packet loss (Linux/macOS + English/Spanish Windows)
-        const lossMatch = output.match(/(\d+)%\s+(?:packet\s+loss|loss|perdidos)/i);
-        const hasReplyMarker = /(?:ttl=|bytes\s+from|icmp_seq=)/i.test(output);
-        const loss = lossMatch
-          ? parseInt(lossMatch[1], 10)
-          : hasReplyMarker
-            ? 0
-            : error
-              ? 100
-              : 0;
+    const failResult = (reason: string): PingResult => ({
+      host: cleanHost,
+      online: false,
+      latencyMs: 0,
+      minLatencyMs: 0,
+      maxLatencyMs: 0,
+      packetLossPercent: 100,
+      jitterMs: 0,
+      rawOutput: reason
+    });
 
-        // Parse Linux/macOS rtt min/avg/max/mdev (or round-trip min/avg/max/stddev)
-        const rttMatch = output.match(
-          /(?:rtt|round-trip)\s+min\/avg\/max\/(?:mdev|stddev)\s*=\s*([\d.]+)\/([\d.]+)\/([\d.]+)\/([\d.]+)\s*ms/i
-        );
-
-        if (rttMatch && loss < 100) {
-          const min = parseFloat(rttMatch[1]);
-          const avg = parseFloat(rttMatch[2]);
-          const max = parseFloat(rttMatch[3]);
-          const mdev = parseFloat(rttMatch[4]);
-
-          return resolve({
-            host: cleanHost,
-            online: true,
-            latencyMs: avg,
-            minLatencyMs: min,
-            maxLatencyMs: max,
-            packetLossPercent: loss,
-            jitterMs: mdev,
-            rawOutput: output.trim()
-          });
+    const hardTimer = setTimeout(() => {
+      try {
+        controller.abort();
+        if (activeChild && !activeChild.killed) {
+          activeChild.kill('SIGKILL');
         }
+      } catch {
+        // ignore kill error
+      } finally {
+        finish(failResult(`Timeout máximo de ${boundedTotalMs}ms excedido`));
+      }
+    }, boundedTotalMs);
 
-        // Parse Windows RTT summary (English & Spanish)
-        const winRttMatch = output.match(
-          /(?:Minimum|M[ií]nimo)\s*=\s*(\d+)\s*ms.*?(?:Maximum|M[áa]ximo)\s*=\s*(\d+)\s*ms.*?(?:Average|Media)\s*=\s*(\d+)\s*ms/is
-        );
+    try {
+      const startedAt = Date.now();
+      const effectiveCount = Math.max(1, Math.min(4, count));
+      const effectiveTimeoutSec = Math.max(1, Math.min(2, timeoutSec));
+      const execBudgetMs = Math.max(700, boundedTotalMs - 700);
 
-        if (winRttMatch && loss < 100) {
-          const min = Math.max(0.5, parseFloat(winRttMatch[1]));
-          const max = Math.max(0.5, parseFloat(winRttMatch[2]));
-          const avg = Math.max(0.5, parseFloat(winRttMatch[3]));
-          const jitter = +Math.max(0.1, (max - min) / 2).toFixed(2);
+      const isWindows = process.platform === 'win32';
+      const isDarwin = process.platform === 'darwin';
+      const cmd = isWindows
+        ? `ping -n ${effectiveCount} -w ${Math.min(execBudgetMs, effectiveTimeoutSec * 1000)} ${cleanHost}`
+        : isDarwin
+        ? `ping -c ${effectiveCount} -W ${Math.min(execBudgetMs, effectiveTimeoutSec * 1000)} -n ${cleanHost}`
+        : `ping -c ${effectiveCount} -W ${effectiveTimeoutSec} -n ${cleanHost}`;
 
-          return resolve({
-            host: cleanHost,
-            online: true,
-            latencyMs: avg,
-            minLatencyMs: min,
-            maxLatencyMs: max,
-            packetLossPercent: loss,
-            jitterMs: jitter,
-            rawOutput: output.trim()
-          });
-        }
+      activeChild = exec(
+        cmd,
+        { timeout: execBudgetMs, signal: controller.signal },
+        (error, stdout, stderr) => {
+          if (settled || controller.signal.aborted) {
+            return finish(failResult('Sondeo cancelado por timeout'));
+          }
 
-        // Fallback for a single ICMP response (Linux/macOS/Windows English & Spanish)
-        const singleTimeMatch = output.match(/(?:time|tiempo)[=<]\s*([\d.]+)\s*ms/i);
-
-        if ((singleTimeMatch || hasReplyMarker) && loss < 100) {
-          const time = singleTimeMatch ? Math.max(0.5, parseFloat(singleTimeMatch[1])) : 1.0;
-
-          return resolve({
-            host: cleanHost,
-            online: true,
-            latencyMs: time,
-            minLatencyMs: time,
-            maxLatencyMs: time,
-            packetLossPercent: loss,
-            jitterMs: 0.1,
-            rawOutput: output.trim()
-          });
-        }
-
-        // ICMP failed: try common management TCP ports (80, 443, 8291 Winbox, 8080) in parallel
-        (async () => {
           try {
-            const tcpResults = await Promise.all([
-              checkTcpPort(cleanHost, 80, tcpFallbackTimeoutMs),
-              checkTcpPort(cleanHost, 443, tcpFallbackTimeoutMs),
-              checkTcpPort(cleanHost, 8291, tcpFallbackTimeoutMs),
-              checkTcpPort(cleanHost, 8080, tcpFallbackTimeoutMs)
-            ]);
-            const openResult = tcpResults.find(r => r.open) || null;
+            const output = (stdout || '') + (stderr || '');
 
-            if (openResult) {
-              return resolve({
+            // Parse packet loss (Linux/macOS + English/Spanish Windows)
+            const lossMatch = output.match(/(\d+)%\s+(?:packet\s+loss|loss|perdidos)/i);
+            const hasReplyMarker = /(?:ttl=|bytes\s+from|icmp_seq=)/i.test(output);
+            const loss = lossMatch
+              ? parseInt(lossMatch[1], 10)
+              : hasReplyMarker
+                ? 0
+                : error
+                  ? 100
+                  : 0;
+
+            // Parse Linux/macOS rtt min/avg/max/mdev (or round-trip min/avg/max/stddev)
+            const rttMatch = output.match(
+              /(?:rtt|round-trip)\s+min\/avg\/max\/(?:mdev|stddev)\s*=\s*([\d.]+)\/([\d.]+)\/([\d.]+)\/([\d.]+)\s*ms/i
+            );
+
+            if (rttMatch && loss < 100) {
+              const min = parseFloat(rttMatch[1]);
+              const avg = parseFloat(rttMatch[2]);
+              const max = parseFloat(rttMatch[3]);
+              const mdev = parseFloat(rttMatch[4]);
+
+              return finish({
                 host: cleanHost,
                 online: true,
-                latencyMs: openResult.latencyMs,
-                minLatencyMs: openResult.latencyMs,
-                maxLatencyMs: openResult.latencyMs,
-                packetLossPercent: 0,
-                jitterMs: 0.5,
-                rawOutput: `ICMP sin respuesta; TCP/${openResult.port} respondió en ${openResult.latencyMs}ms`
+                latencyMs: avg,
+                minLatencyMs: min,
+                maxLatencyMs: max,
+                packetLossPercent: loss,
+                jitterMs: mdev,
+                rawOutput: output.trim()
               });
             }
 
-            return resolve({
-              host: cleanHost,
-              online: false,
-              latencyMs: 0,
-              minLatencyMs: 0,
-              maxLatencyMs: 0,
-              packetLossPercent: 100,
-              jitterMs: 0,
-              rawOutput: `${output.trim()}\nTCP/80, 443, 8291 y 8080 sin respuesta`.trim()
-                || error?.message
-                || 'Sin respuesta'
-            });
-          } catch {
-            return resolve({
-              host: cleanHost,
-              online: false,
-              latencyMs: 0,
-              minLatencyMs: 0,
-              maxLatencyMs: 0,
-              packetLossPercent: 100,
-              jitterMs: 0,
-              rawOutput: output.trim() || error?.message || 'Sin respuesta'
-            });
+            // Parse Windows RTT summary (English & Spanish)
+            const winRttMatch = output.match(
+              /(?:Minimum|M[ií]nimo)\s*=\s*(\d+)\s*ms.*?(?:Maximum|M[áa]ximo)\s*=\s*(\d+)\s*ms.*?(?:Average|Media)\s*=\s*(\d+)\s*ms/is
+            );
+
+            if (winRttMatch && loss < 100) {
+              const min = Math.max(0.5, parseFloat(winRttMatch[1]));
+              const max = Math.max(0.5, parseFloat(winRttMatch[2]));
+              const avg = Math.max(0.5, parseFloat(winRttMatch[3]));
+              const jitter = +Math.max(0.1, (max - min) / 2).toFixed(2);
+
+              return finish({
+                host: cleanHost,
+                online: true,
+                latencyMs: avg,
+                minLatencyMs: min,
+                maxLatencyMs: max,
+                packetLossPercent: loss,
+                jitterMs: jitter,
+                rawOutput: output.trim()
+              });
+            }
+
+            // Fallback for a single ICMP response (Linux/macOS/Windows English & Spanish)
+            const singleTimeMatch = output.match(/(?:time|tiempo)[=<]\s*([\d.]+)\s*ms/i);
+
+            if ((singleTimeMatch || hasReplyMarker) && loss < 100) {
+              const time = singleTimeMatch ? Math.max(0.5, parseFloat(singleTimeMatch[1])) : 1.0;
+
+              return finish({
+                host: cleanHost,
+                online: true,
+                latencyMs: time,
+                minLatencyMs: time,
+                maxLatencyMs: time,
+                packetLossPercent: loss,
+                jitterMs: 0.1,
+                rawOutput: output.trim()
+              });
+            }
+
+            // ICMP failed: try common management TCP ports within remaining time budget
+            const remainingMs = boundedTotalMs - (Date.now() - startedAt) - 50;
+            if (remainingMs < 150 || controller.signal.aborted) {
+              return finish(failResult(output.trim() || error?.message || 'Sin respuesta'));
+            }
+
+            const tcpBudget = Math.min(tcpFallbackTimeoutMs, remainingMs);
+            (async () => {
+              try {
+                const tcpResults = await Promise.all([
+                  checkTcpPort(cleanHost, 80, tcpBudget),
+                  checkTcpPort(cleanHost, 443, tcpBudget),
+                  checkTcpPort(cleanHost, 8291, tcpBudget),
+                  checkTcpPort(cleanHost, 8080, tcpBudget)
+                ]);
+                const openResult = tcpResults.find(r => r.open) || null;
+
+                if (openResult) {
+                  return finish({
+                    host: cleanHost,
+                    online: true,
+                    latencyMs: openResult.latencyMs,
+                    minLatencyMs: openResult.latencyMs,
+                    maxLatencyMs: openResult.latencyMs,
+                    packetLossPercent: 0,
+                    jitterMs: 0.5,
+                    rawOutput: `ICMP sin respuesta; TCP/${openResult.port} respondió en ${openResult.latencyMs}ms`
+                  });
+                }
+
+                return finish(
+                  failResult(
+                    `${output.trim()}\nTCP/80, 443, 8291 y 8080 sin respuesta`.trim()
+                      || error?.message
+                      || 'Sin respuesta'
+                  )
+                );
+              } catch (tcpErr: any) {
+                return finish(failResult(tcpErr?.message || output.trim() || 'Sin respuesta'));
+              }
+            })();
+          } catch (parseErr: any) {
+            finish(failResult(parseErr?.message || 'Error procesando respuesta ICMP'));
           }
-        })();
-      }
-    );
+        }
+      );
+    } catch (spawnErr: any) {
+      finish(failResult(spawnErr?.message || 'Error al ejecutar ping'));
+    }
   });
 }
 

@@ -333,6 +333,15 @@ SysDescr:       ${diagnosticData.snmp.sysDescr || 'N/A'}
                   {diagnosticData.summary}
                 </p>
 
+                {diagnosticData.aiAnalysis && (
+                  <div className="p-2.5 bg-[#EFF6FF] border border-[#BFDBFE] rounded-xs text-xs text-[#1E3A8A] leading-relaxed">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0284C7] block mb-0.5">
+                      Análisis Inteligente (Diagnóstico Rápido)
+                    </span>
+                    <p className="font-sans">{diagnosticData.aiAnalysis}</p>
+                  </div>
+                )}
+
                 {/* 3 Metric Pills */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 font-mono text-xs">
                   <div className="p-2 bg-[#FFFFFF] border border-[#141414]/20 rounded-xs">

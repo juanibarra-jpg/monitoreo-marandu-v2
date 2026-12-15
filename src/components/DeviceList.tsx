@@ -177,7 +177,8 @@ export const DeviceList: React.FC = () => {
     testRealPing,
     testRealPorts,
     openAuditReport,
-    openQuickDiagnostic
+    openQuickDiagnostic,
+    bulkProbeProgress
   } = useNetwork();
 
   const [copiedIp, setCopiedIp] = useState<string | null>(null);
@@ -864,6 +865,28 @@ export const DeviceList: React.FC = () => {
             </button>
           </div>
         </div>
+
+        {bulkProbeProgress.active && bulkProbeProgress.total > 0 && (
+          <div className="px-3 py-2 bg-[#F0FDF4] border border-[#BBF7D0] rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono text-[#065F46]">
+            <div className="flex items-center space-x-2">
+              <RotateCw className="w-3.5 h-3.5 animate-spin text-[#007B4F] shrink-0" />
+              <span>
+                Verificando lote importado (máx. 5 en simultáneo, timeout 3s):{' '}
+                <strong>
+                  {bulkProbeProgress.completed} / {bulkProbeProgress.total}
+                </strong>
+              </span>
+            </div>
+            <div className="w-full sm:w-44 h-1.5 bg-[#DCFCE7] rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[#007B4F] transition-all duration-300"
+                style={{
+                  width: `${Math.min(100, Math.round((bulkProbeProgress.completed / bulkProbeProgress.total) * 100))}%`
+                }}
+              />
+            </div>
+          </div>
+        )}
 
         {/* ========================================================================= */}
         {/* 1B. NAVEGACIÓN Y FILTROS PRINCIPALES: NODOS Y ZONAS                      */}

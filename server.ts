@@ -2,6 +2,7 @@ import express from 'express';
 import http from 'http';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
+import { GoogleGenAI } from '@google/genai';
 import {
   pingHost,
   checkTcpPort,
@@ -15,6 +16,19 @@ import { deviceStore } from './server/deviceStore';
 import { sleepScheduleStore } from './server/sleepScheduleStore';
 import { locationStore } from './server/locationStore';
 import type { NetworkDevice, LocationGroupType } from './src/types';
+
+let geminiClient: GoogleGenAI | null = null;
+function getGeminiClient(): GoogleGenAI | null {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) return null;
+  if (!geminiClient) {
+    geminiClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
+    });
+  }
+  return geminiClient;
+}
 
 async function startServer() {
   const app = express();
@@ -211,7 +225,8 @@ async function startServer() {
         defaultRack = 'Rack 1',
         defaultSnmpVersion = 'v2c',
         namePrefix = '',
-        applySelectedToAll = false
+        applySelectedToAll = false,
+        deferProbe = false
       } = req.body;
 
       const resolvedLoc =
@@ -304,7 +319,9 @@ async function startServer() {
         return res.status(400).json({ success: false, error: 'No se encontraron direcciones IP o nombres de host válidos para importar' });
       }
 
-      const result = await deviceStore.addDevicesBulk(itemsToCreate);
+      const result = await deviceStore.addDevicesBulk(itemsToCreate, {
+        deferProbe: Boolean(deferProbe)
+      });
       res.status(201).json({
         success: true,
         count: result.added.length,
@@ -314,6 +331,19 @@ async function startServer() {
       });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
+    }
+  });
+
+  // 4c. Probe a Single Device (3s max timeout, guaranteed OFFLINE/ONLINE update)
+  app.post('/api/network/devices/:id/probe', async (req, res) => {
+    try {
+      const probed = await deviceStore.probeDeviceById(req.params.id);
+      if (!probed) {
+        return res.status(404).json({ success: false, error: 'Dispositivo no encontrado' });
+      }
+      res.json({ success: true, device: probed });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err?.message || 'Error en sondeo de dispositivo' });
     }
   });
 
@@ -506,6 +536,28 @@ async function startServer() {
         error: snmpInfo.error
       };
 
+      // Optional Gemini AI diagnostic summary ONLY on explicit "Diagnóstico Rápido" user click
+      let aiAnalysis: string | undefined;
+      const ai = getGeminiClient();
+      if (ai) {
+        try {
+          const prompt = `Sos un ingeniero NOC senior de Marandu Comunicaciones. Analizá brevemente (máximo 3 oraciones en español, sin markdown ni encabezados) este resultado de Diagnóstico Rápido y sugerí el próximo paso operativo:\nDispositivo: ${dev?.name || target} (${target}), Tipo: ${dev?.type || 'server_pc'}, Estado: ${overallStatus}, Ping online: ${pingResult.online}, Latencia: ${pingResult.latencyMs}ms, Pérdida: ${pingResult.packetLossPercent}%, Saltos traceroute: ${traceResult.totalHops} (alcanzado: ${traceResult.destinationReached}), SNMP puerto 161: ${snmpResult.port161Open ? 'abierto' : 'cerrado'}.`;
+          const aiPromise = ai.interactions.create({
+            model: 'gemini-4-hydrogen',
+            input: prompt,
+            store: false
+          });
+          const timeoutPromise = new Promise<null>((resolve) => setTimeout(() => resolve(null), 4000));
+          const interaction = await Promise.race([aiPromise, timeoutPromise]);
+          const text = (interaction as any)?.output_text?.trim();
+          if (text) {
+            aiAnalysis = text;
+          }
+        } catch (aiErr) {
+          console.warn('Optional Gemini diagnostic analysis skipped:', aiErr);
+        }
+      }
+
       res.json({
         success: true,
         target,
@@ -516,6 +568,7 @@ async function startServer() {
         executionDurationMs: durationMs,
         overallStatus,
         summary,
+        ...(aiAnalysis ? { aiAnalysis } : {}),
         ping: pingResult,
         traceroute: traceResult,
         snmp: snmpResult
